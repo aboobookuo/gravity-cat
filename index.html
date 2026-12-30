@@ -1,0 +1,395 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<title>重力貓</title>
+<meta name="claude:search" content="重力貓的介紹網站：住在 Amazfit Balance 3 手錶裡的電子寵物貓。可以拖著錶面轉，看貓四腳落地；抽一隻隨機的貓，看稀有度；讓兩隻貓生小貓。畫面照錶裡的四個房間分成天空藍、廚房黃、客廳粉、花園綠和臥房紫。產品頁、遊戲官網、landing page。">
+<meta name="description" content="住在手錶裡的電子寵物貓。手腕一翻，牠就四腳落地。先在網頁上抽一隻看看。">
+<meta property="og:type" content="website"><meta property="og:url" content="https://aboobookuo.github.io/gravity-cat/">
+<meta property="og:title" content="重力貓：手腕一翻，牠就四腳落地"><meta property="og:description" content="住在手錶裡的電子寵物貓。手腕一翻，牠就四腳落地。先在網頁上抽一隻看看。">
+<meta property="og:image" content="https://aboobookuo.github.io/gravity-cat/img/share.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="img/icon.png">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Huninn&display=swap" rel="stylesheet">
+<style>
+:root{--ink:#33202e;--rose:#cf3459;--sky:#93d3f7;--yolk:#ffd977;--pink:#f8bfb6;--leaf:#a9d977;--night:#3b2f7d;--card:#fffaf0;--round:"Huninn","jf-openhuninn-2.1","Yuanti TC","PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;color-scheme:light;background:var(--sky);color:var(--ink);font:17px/1.75 "PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}h1 span,h2 span{display:inline-block}
+h1,h2,h3{font-family:var(--round);font-weight:400;margin:0;line-height:1.2;text-wrap:balance}
+h1{font-size:clamp(38px,5.4vw,60px)}h2{font-size:clamp(30px,4vw,46px)}h3{font-size:22px}
+p{margin:0;max-width:34em}
+.band{position:relative;padding:clamp(56px,7vw,104px) max(5vw,18px)}
+.in{max-width:1180px;margin:auto}
+.lead{margin-top:14px}
+button,.go{font:400 18px/1 var(--round);min-height:50px;padding:0 24px;border:0;border-radius:25px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;background:var(--rose);color:#fff;box-shadow:0 4px 0 #8f1f3c}
+button:active,.go:active{transform:translateY(3px);box-shadow:0 1px 0 #8f1f3c}
+.soft{background:var(--card);color:var(--ink);box-shadow:0 4px 0 #0003}
+.soft:active{box-shadow:0 1px 0 #0003}
+:focus-visible{outline:3px solid var(--ink);outline-offset:3px}
+nav{position:sticky;top:0;z-index:9;background:#93d3f7f2;padding:0 max(5vw,18px)}
+nav div{max-width:1180px;margin:auto;display:flex;align-items:center;gap:4px 22px;height:56px;overflow-x:auto;scrollbar-width:none}
+nav a{color:var(--ink);text-decoration:none;white-space:nowrap;flex:none;padding:10px 0;font-size:16px}
+nav a:first-child{font:24px var(--round);margin-right:auto;padding-right:14px}
+nav a:hover{text-decoration:underline;text-underline-offset:5px}
+
+/* 天空 */
+#top{padding-top:20px;padding-bottom:150px;overflow:hidden;background:linear-gradient(#93d3f7,#c9ecfb 78%)}
+#top .in{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:28px;align-items:center;position:relative;z-index:2}
+#top .lead{font-size:19px}
+.row{display:flex;flex-wrap:wrap;gap:12px;margin-top:26px}
+.for{margin-top:20px;font-size:15px}
+.sky{position:absolute;inset:auto 0 0;width:100%;height:auto;min-height:230px;z-index:1}
+.toy{display:grid;justify-items:center}
+#watch{position:relative;width:min(100%,520px);aspect-ratio:1;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#watch:active{cursor:grabbing}
+#case{position:absolute;inset:0;will-change:transform}
+#case i{position:absolute;left:29%;width:42%;height:15%;background:linear-gradient(90deg,#23202c,#4a4656 22%,#383444 70%,#1d1a25)}
+#case i:nth-child(1){top:-3%;border-radius:18px 18px 0 0}
+#case i:nth-child(2){bottom:-3%;border-radius:0 0 18px 18px}
+#case b{position:absolute;inset:4.5%;border-radius:50%;background:conic-gradient(from 210deg,#5b5868,#c9c6d4 14%,#6c697a 28%,#3a3745 46%,#8f8c9d 62%,#d8d6e0 74%,#5b5868);box-shadow:0 18px 30px #1b2c5a55}
+#case s{position:absolute;right:1.5%;top:33%;width:5%;height:9%;border-radius:5px;background:repeating-linear-gradient(#a8a5b5 0 3px,#5e5b6b 3px 6px)}
+#case s+s{top:58%;height:8%;background:#7d7a8b}
+#case u{position:absolute;inset:7%;border-radius:50%;background:#0d0b12}
+#case img{position:absolute;inset:9%;width:82%}
+#watch canvas{position:absolute;inset:9%;width:82%;height:82%;border-radius:50%}
+.try{display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 18px;margin-top:26px}
+#count{font:20px var(--round);min-width:9em;text-align:center}
+
+/* 廚房 */
+#play{background:var(--yolk)}
+.tile{position:absolute;left:0;right:0;top:0;height:24px;background:repeating-conic-gradient(#f59a86 0 25%,#fff1e2 0 50%) 0 0/24px 24px}
+.big{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(24px,5vw,72px);align-items:center}
+.disc{border-radius:50%;background:#14101a;padding:3.2%;box-shadow:0 12px 0 #0000001c;width:100%}
+.disc img{width:100%;border-radius:50%}
+.six{list-style:none;margin:clamp(40px,6vw,72px) 0 0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 32px}
+.six li{display:grid;grid-template-columns:minmax(0,150px) minmax(0,1fr);gap:18px;align-items:center}
+.six p{font-size:16px;line-height:1.6;margin-top:4px}
+
+/* 客廳 */
+#roll{background:var(--pink)}
+.draw{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,5vw,64px);align-items:center;margin-top:34px}
+.frame{background:#fffaf0;border:12px solid #c98a48;border-radius:22px;box-shadow:inset 0 0 0 3px #8a5626,0 10px 0 #0000001c;position:relative;overflow:hidden}
+.frame::after{content:"";position:absolute;inset:auto 0 0;height:19%;background:#e2b178;border-top:4px solid #b67d42}
+.frame img{position:relative;z-index:1;width:78%;margin:4% auto 2%}
+#rank{position:absolute;z-index:2;right:0;top:20px;padding:6px 20px;font:22px var(--round);color:#fff;border-radius:18px 0 0 18px}
+#one b{display:block;font:clamp(44px,6vw,68px)/1.1 var(--round);font-weight:400;color:var(--rose);margin-top:4px}
+#tags{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 0;padding:0;list-style:none}
+#tags li{background:var(--card);border-radius:14px;padding:3px 14px;font-size:16px}
+#tally{margin-top:16px;font-size:16px}
+.kin{margin-top:clamp(56px,7vw,96px)}
+.pair{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,2.3fr);gap:20px;margin-top:30px;align-items:end}
+.pair>div{text-align:center}
+.pair button{padding:0 16px;font-size:16px;min-height:44px;margin-top:12px}
+.face{background:var(--card);border-radius:50%;border:6px solid;aspect-ratio:1;overflow:hidden}
+.face img{width:86%;margin:5% auto 0}
+.dad .face{border-color:#4a90cc}.mom .face{border-color:#dd5a82}
+.pair small{font-size:16px;display:block;margin-top:8px;line-height:1.4;min-height:1.4em}
+#kits{background:#fff3;border-radius:26px;padding:14px;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#kits small{font-size:15px}#kits small+small{margin:0;color:#8a2442}
+
+/* 花園 */
+#life{background:var(--leaf)}
+.years{display:grid;grid-template-columns:1fr 1.4fr 1.6fr 3fr 1.9fr 1.4fr;gap:6px;margin-top:40px;list-style:none;padding:0;align-items:end}
+.years li{display:grid;justify-items:center;text-align:center}
+.years img{width:auto;max-width:100%;height:clamp(90px,15vw,190px);object-fit:contain;object-position:bottom}
+.years b{font:20px var(--round);font-weight:400;display:block;width:100%;background:#4f8a34;color:#fff;padding:7px 2px;margin-top:-6px}
+.years li:first-child b{border-radius:18px 0 0 18px}.years li:last-child b{border-radius:0 18px 18px 0}
+.years span{font-size:15px;line-height:1.5;margin-top:10px;min-height:7.5em}
+.last{margin-top:26px;font:clamp(21px,2.6vw,28px)/1.5 var(--round);max-width:26em}
+
+/* 臥房 */
+#link{background:var(--night);color:#fff}
+#link::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 20% 30%,#ffe59a 0 2px,#0000 3px) 0 0/190px 170px,radial-gradient(circle at 70% 60%,#fff 0 1.5px,#0000 2.5px) 0 0/130px 210px;opacity:.5}
+#link .in{position:relative}
+.two{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:clamp(24px,4vw,56px);margin-top:36px;align-items:center}
+#tabs{display:grid;gap:10px}
+#tabs button{justify-content:flex-start;background:#fff2;color:#fff;box-shadow:none;border-radius:18px;font-size:19px;min-height:54px}
+#tabs [aria-selected=true]{background:var(--yolk);color:var(--ink)}
+.show{display:grid;grid-template-columns:minmax(0,1fr) 110px minmax(0,300px);gap:14px;align-items:center}
+.phone{background:#15131c;border-radius:38px;padding:11px;box-shadow:0 0 0 2px #7a749c}
+.phone div{border-radius:28px;overflow:hidden;background:#fbf3e6;padding:16px 8px 8px}
+.way{text-align:center;font-size:15px;line-height:1.4}
+.way svg{display:block;width:100%;transition:transform .3s}
+.back svg{transform:scaleX(-1)}
+#what{grid-column:1/-1;margin-top:14px;font-size:18px;max-width:38em;min-height:3.5em}
+.safe{margin-top:34px;font:clamp(20px,2.4vw,26px)/1.5 var(--round);color:#ffe59a}
+
+/* 下載 */
+#get{background:var(--sky);padding-bottom:0}
+.ask{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,72px)}
+details{border-top:2px solid #33202e33;padding:4px 0}details:last-of-type{border-bottom:2px solid #33202e33}
+summary{font:20px/1.4 var(--round);padding:12px 0;cursor:pointer}
+details p{padding:0 0 14px}
+.bye{text-align:center;display:grid;justify-items:center;margin-top:clamp(40px,6vw,80px)}
+.bye .disc{width:min(320px,70vw);padding:10px;margin-bottom:-34px;position:relative;z-index:1}
+footer{background:#6fae4c;margin:0 calc(-1*max(5vw,18px));padding:52px max(5vw,18px) 28px;text-align:center;font-size:15px}
+footer p{margin:auto}
+@media(max-width:960px){.six{grid-template-columns:repeat(2,minmax(0,1fr))}.two{grid-template-columns:minmax(0,1fr)}#tabs{display:flex;overflow-x:auto;margin:0 calc(-1*max(5vw,18px));padding:4px max(5vw,18px)}#tabs button{flex:none}.pair{grid-template-columns:repeat(2,minmax(0,1fr))}.pair .kid{grid-column:1/-1}}
+@media(max-width:760px){#top .in,.big,.draw,.ask{grid-template-columns:minmax(0,1fr)}#top{padding-bottom:120px}#watch{width:min(100%,400px)}.years{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 0}.years li:nth-child(3) b{border-radius:0 18px 18px 0}.years li:nth-child(4) b{border-radius:18px 0 0 18px}.years span{padding:0 6px;min-height:0}.years li{align-self:start}.show{grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:12px}.way{grid-column:1/-1;order:-1;display:flex;align-items:center;justify-content:center;gap:12px}.way svg{width:80px}nav a{font-size:15px}nav div{gap:16px}}
+@media(max-width:520px){.six{grid-template-columns:minmax(0,1fr);gap:26px}.six li{grid-template-columns:112px minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
+</style>
+</head>
+<body>
+<nav aria-label="網站"><div><a href="#top">重力貓</a><a href="#play">怎麼玩</a><a href="#roll">抽一隻</a><a href="#life">牠的一生</a><a href="#link">手錶和手機</a><a href="#get">下載</a></div></nav>
+
+<header class="band" id="top">
+  <div class="in">
+    <div>
+      <h1><span>手腕一翻，</span><span>牠就四腳落地</span></h1>
+      <p class="lead">重力貓住在你的手錶裡，真的知道哪邊是下面。你轉手腕，牠就從臥房掉到廚房，拍拍腳繼續走。</p>
+      <p class="lead">你會從牠還沒睜開眼睛養起，一直陪到牠變老。</p>
+      <div class="row"><a class="go" href="#roll">抽一隻看看</a><a class="go soft" href="#get">怎麼下載</a></div>
+      <p class="for">適用 Amazfit Balance 3，搭配手機的 Zepp App。目前測試中。</p>
+    </div>
+    <div class="toy">
+      <div id="watch"><div id="case"><i></i><i></i><s></s><s></s><b></b><u></u><img src="img/face.webp" alt="圓形的家：花園、廚房、客廳、臥房" draggable="false"></div><canvas id="cat" width="960" height="960" role="img" aria-label="湯圓，一隻黑色虎斑貓"></canvas></div>
+      <div class="try"><button id="flip" type="button">翻一下手腕</button><span id="count" aria-live="polite">拖著手錶轉轉看</span></div>
+    </div>
+  </div>
+  <svg class="sky" viewBox="0 0 1440 260" preserveAspectRatio="xMidYMax slice" aria-hidden="true"><g fill="#fff" opacity=".85"><path d="M60 96c4-24 36-30 48-12 14-14 44-6 44 14 20 0 24 26 4 28H66c-24-2-26-28-6-30z"/><path d="M1240 60c4-20 30-26 40-10 12-12 38-6 38 12 16 0 20 22 4 24h-78c-20-2-22-24-4-26z"/></g><path d="M0 170Q300 96 700 160T1440 130V260H0z" fill="#8ccb5e"/><path d="M0 206Q420 146 860 200T1440 180V260H0z" fill="#6fae4c"/><g fill="#fffaf0"><path d="M0 178h1440v10H0zM0 206h1440v10H0z" opacity=".95"/><path d="M20 236v-62l10-12 10 12v62zM80 236v-62l10-12 10 12v62zM140 236v-62l10-12 10 12v62zM200 236v-62l10-12 10 12v62zM260 236v-62l10-12 10 12v62zM320 236v-62l10-12 10 12v62zM380 236v-62l10-12 10 12v62zM440 236v-62l10-12 10 12v62zM500 236v-62l10-12 10 12v62zM560 236v-62l10-12 10 12v62zM620 236v-62l10-12 10 12v62zM680 236v-62l10-12 10 12v62zM740 236v-62l10-12 10 12v62zM800 236v-62l10-12 10 12v62zM860 236v-62l10-12 10 12v62zM920 236v-62l10-12 10 12v62zM980 236v-62l10-12 10 12v62zM1040 236v-62l10-12 10 12v62zM1100 236v-62l10-12 10 12v62zM1160 236v-62l10-12 10 12v62zM1220 236v-62l10-12 10 12v62zM1280 236v-62l10-12 10 12v62zM1340 236v-62l10-12 10 12v62zM1400 236v-62l10-12 10 12v62z"/></g><path d="M0 236q360-22 720 0t720 0v24H0z" fill="#4f8a34"/></svg>
+</header>
+
+<main>
+<section class="band" id="play">
+  <span class="tile"></span>
+  <div class="in">
+    <div class="big">
+      <div class="disc"><img src="img/glass.webp" alt="貓整張臉貼在螢幕上，用爪子抓玻璃"></div>
+      <div>
+        <h2><span>惹牠生氣，</span><span>牠會抓你的螢幕</span></h2>
+        <p class="lead">剪指甲剪到肉。牠在睡覺，你把牠搖醒。昨天整天沒來。牠有 20 種生氣的理由，火氣會一點一點累積。</p>
+        <p class="lead">氣到極點，牠會壓低身體、撲上來，整張臉貼著玻璃抓。抓滿四次，整面都是爪痕，你得用手指一層一層擦乾淨。</p>
+        <p class="lead">開心的時候牠也會湊過來。摸牠的頭三秒，牠會瞇起眼睛呼嚕。</p>
+      </div>
+    </div>
+    <ul class="six" id="six"></ul>
+  </div>
+</section>
+
+<section class="band" id="roll">
+  <div class="in">
+    <h2>沒有人養過跟你一樣的貓</h2>
+    <p class="lead">毛色、花紋、兩隻眼睛、耳朵、尾巴、四隻腳的襪子、身高，都寫在基因裡，有八千多兆種組合。這裡用的是遊戲裡同一套基因，按下去就是真的抽一隻。</p>
+    <div class="draw">
+      <div class="frame"><span id="rank"></span><img id="pic" alt="" width="450" height="450"></div>
+      <div id="one">
+        <h3 id="coat"></h3>
+        <p>大約每<b id="odds"></b>隻才有 1 隻</p>
+        <ul id="tags"></ul>
+        <div class="row"><button id="again" type="button">再抽一隻</button></div>
+        <p id="tally" aria-live="polite"></p>
+      </div>
+    </div>
+    <div class="kin">
+      <h2><span>牠的孩子，</span><span>會長得像牠</span></h2>
+      <p class="lead">貓長大會發情，野貓或朋友的貓會來找牠。三天後生下一到三隻小貓，每個地方像爸爸還是像媽媽，都是遺傳來的。你選一隻留下，牠就跟另一半拖著行李箱去旅行，把家交給孩子。</p>
+      <div class="pair">
+        <div class="dad"><div class="face"><img id="dad" alt="爸爸" width="450" height="450"></div><small id="dadn"></small><button class="soft" id="newdad" type="button">換爸爸</button></div>
+        <div class="mom"><div class="face"><img id="mom" alt="媽媽" width="450" height="450"></div><small id="momn"></small><button class="soft" id="newmom" type="button">換媽媽</button></div>
+        <div class="kid"><div id="kits"></div><button id="born" type="button">再生一窩</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="life">
+  <div class="in">
+    <h2><span>一個月，</span><span>就是牠的一輩子</span></h2>
+    <p class="lead">一隻貓大約活 30 天。顧得好，活得久一點，也長得高一點。</p>
+    <ol class="years" id="years"></ol>
+    <p class="last">牠走了以後會變成一顆星星，掛在臥房的窗邊。名字、照片和你們一起做過的事，都留在圖鑑裡。</p>
+  </div>
+</section>
+
+<section class="band" id="link">
+  <div class="in">
+    <h2><span>手錶養貓，</span><span>手機看牠的一生</span></h2>
+    <p class="lead">摸牠、餵牠、丟牠，都在手錶上。手機負責把牠記下來，還能反過來改手錶。</p>
+    <div class="two">
+      <div id="tabs" role="tablist" aria-label="手錶和手機怎麼連動"></div>
+      <div class="show" role="tabpanel" id="panel">
+        <div class="disc"><img id="onwatch" alt=""></div>
+        <div class="way" id="way"><svg viewBox="0 0 110 44" aria-hidden="true"><path d="M8 22H92M74 6L94 22L74 38" fill="none" stroke="#ffd977" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg><span id="dir"></span></div>
+        <div class="phone"><div><img id="onphone" alt=""></div></div>
+        <p id="what"></p>
+      </div>
+    </div>
+    <p class="safe">不用註冊，不連網路。貓只住在你的手錶和手機裡。</p>
+  </div>
+</section>
+
+<section class="band" id="get">
+  <div class="in">
+    <div class="ask">
+      <div>
+        <h2>牠正準備搬進商店</h2>
+        <p class="lead">重力貓還在測試，還沒有上架。上架以後，這裡會放下載連結和安裝用的 QR 碼。</p>
+        <p class="lead">需要一支 Amazfit Balance 3，手機要先裝好 Zepp App。安裝檔大約 14 MB。</p>
+        <div class="row"><a class="go" href="#top">再玩一次翻手腕</a></div>
+      </div>
+      <div>
+        <details open><summary>很忙的時候，牠怎麼辦？</summary><p>可以先送牠去中途之家，那裡有人照顧，等你有空再接回來。</p></details>
+        <details><summary>牠真的會離開嗎？</summary><p>會老，也會走，這是牠的一生。如果只是不想因為太忙沒照顧到牠，可以把「病久會離開」關掉。</p></details>
+        <details><summary>開會時會不會很吵？</summary><p>聲音一開始就是關的，震動只用最輕的那一種，通知也可以關。</p></details>
+        <details><summary>別的手錶可以裝嗎？</summary><p>現在只有 Amazfit Balance 3。它的圓形螢幕和重力感應，剛好是這隻貓的家。</p></details>
+      </div>
+    </div>
+    <div class="bye"><div class="disc"><img src="img/crown.webp" alt="戴皇冠、披披風的貓" width="480" height="480"></div></div>
+  </div>
+  <footer><p>重力貓，Amazfit Balance 3 的電子寵物。畫面都來自遊戲本身。</p></footer>
+</section>
+</main>
+
+<script type="module">
+import { cat } from './js/draw.js'
+import * as G from './js/gene.js'
+import * as B from './js/book.js'
+import { like } from './js/clan.js'
+const $ = (i) => document.getElementById(i)
+const add = (box, tag, text, cls) => { const e = document.createElement(tag); if (text) e.textContent = text; if (cls) e.className = cls; box.append(e); return e }
+const still = matchMedia('(prefers-reduced-motion:reduce)').matches
+
+// 玩法
+for (const [img, name, say] of [
+  ['throw', '拎起來，丟出去', '抓著牠甩一下再放手，牠會飛過廚房，順手撞掉一個鍋子。'],
+  ['fish', '四個小遊戲', '接魚、重力跑酷、雷射筆、打地鼠。一局 10 秒，等電梯剛剛好。'],
+  ['five', '教牠五個把戲', '坐下、握手、擊掌、翻肚、裝死，都用手指比給牠看。'],
+  ['closet', '29 件帽子和衣服', '巫師帽、皇冠、披風。跑太快，帽子真的會飛走。'],
+  ['bath', '自己動手洗澡', '手指搓泡泡，轉手腕把水晃過去沖乾淨。'],
+  ['ball', '餵太多，會變成球', '胖到最後，牠會在錶裡滾來滾去。想瘦回來就多陪牠玩。']]) {
+  const li = add($('six'), 'li'); const d = add(li, 'div', '', 'disc'); const i = add(d, 'img'); i.src = `img/${img}.webp`; i.alt = name; i.loading = 'lazy'
+  const t = add(li, 'div'); add(t, 'h3', name); add(t, 'p', say)
+}
+
+// 花色的叫法，跟遊戲一樣
+const plain = (g) => (g.pat === 4 ? G.CALICO[g.ink].replace('橘黑白', '三花') : g.pat ? `${G.FUR[g.fur]}色${G.PATTERN[g.pat]}` : g.fur === 4 ? '純白' : `${G.FUR[g.fur]}色`)
+const coat = (g) => G.kindOf(g) >= 0 ? G.BREEDS[G.kindOf(g)][0] : !g.dye ? plain(g) : g.dye < 3 ? `${g.pat === 4 ? G.DYE[g.dye] : G.DYE[g.dye][0]}${plain(g)}` : g.dye === 9 ? `藍紋${plain(g)}` : `${G.DYE[g.dye]}${g.pat ? G.PATTERN[g.pat] : '純色'}`
+const art = (g, stage, live) => cat(g, stage, null, live && !still)
+
+// 抽一隻
+const RANKS = { 常見: '#7d7166', 少見: '#3f7f3a', 稀有: '#2f6fae', 超稀有: '#7a49b8', 傳說: '#b06a00' }
+const MINE = G.decode('28NFC-UMJBJZ')
+let n = 0, best = 0, name = ''
+const comma = (v) => String(v).replace(/\B(?=(\d{3})+$)/g, ',')
+function show(g) {
+  const odds = B.oneIn(g), rank = B.rank(odds)
+  $('pic').src = art(g, 3, true); $('pic').alt = coat(g)
+  $('rank').textContent = rank; $('rank').style.background = RANKS[rank]
+  $('coat').textContent = `${coat(g)}，${G.SEX[g.sex]}`; $('odds').textContent = comma(Math.max(1, odds))
+  const eyes = g.eyeL === g.eyeR ? `${G.EYE[g.eyeL]}色眼睛` : `一${G.EYE[g.eyeL]}一${G.EYE[g.eyeR]}的眼睛`
+  $('tags').replaceChildren(); for (const t of new Set([eyes, G.EAR[g.ear], `${G.TAIL[g.tail]}尾巴`, `長大約 ${Math.round(B.ratio(g) * B.NORMAL)} 公分`, ...G.rare(g).filter((x) => x && typeof x === 'string' && x !== coat(g) && x !== '兩眼不同色')])) add($('tags'), 'li', t)
+  if (odds > best) { best = odds; name = coat(g) }
+  $('tally').textContent = n ? `你抽了 ${n} 隻，最稀有的是${name}，每 ${comma(best)} 隻 1 隻。` : '這隻叫湯圓，就是上面手錶裡的那隻。'
+}
+show(MINE); best = 0
+$('again').onclick = () => { n += 1; show(G.random()) }
+
+// 生小貓
+const some = (sex) => { for (;;) { const g = G.random(); if (g.sex === sex && g.dye < 10) return g } }
+let dad = { ...G.MODEL, fur: 0, pat: 1, ink: 0, sex: 1, ear: 1, eyeL: 0, eyeR: 0, tail: 0 }, mom = MINE.sex ? { ...G.MODEL, sex: 0 } : MINE
+function litter() {
+  $('dad').src = art(dad, 3); $('mom').src = art(mom, 3); $('dadn').textContent = coat(dad); $('momn').textContent = coat(mom)
+  const [d, m] = [G.encode(dad), G.encode(mom)]
+  $('kits').replaceChildren()
+  for (let i = 0; i < 3; i++) {
+    const k = G.breed(dad, mom), c = G.encode(k), box = add($('kits'), 'div')
+    const p = add(box, 'img'); p.src = art(k, 1); p.alt = coat(k); p.width = p.height = 450; p.style.height = 'auto'
+    add(box, 'small', coat(k))
+    const who = like([{ c, p: [d, m] }, { c: d, p: [] }, { c: m, p: [] }], c).filter((x) => x[2] === 'dad' || x[2] === 'mom').slice(0, 2)
+    add(box, 'small', who.map((x) => `${x[0]}像${x[2] === 'dad' ? '爸爸' : '媽媽'}`).join('，') || '爸媽的樣子都有')
+  }
+}
+litter()
+$('born').onclick = litter
+$('newdad').onclick = () => { dad = some(1); litter() }
+$('newmom').onclick = () => { mom = some(0); litter() }
+
+// 一生
+;[['剛出生', '兩小時，眼睛還沒睜開。按住螢幕餵牠喝奶。'], ['幼貓', '到第 4 天。準時餵，才長得高。'], ['少年', '到第 9 天。吃飽、睡飽、多玩。'], ['成貓', '到第 21 天。會發情，會有自己的孩子。你也慢慢看穿牠藏起來的三個怪癖。'], ['熟齡', '到第 27 天。這些日子顧得好不好，看牠就知道。'], ['老貓', '毛色變淡，走得慢了。陪牠就好。']].forEach(([a, b], i) => {
+  const li = add($('years'), 'li'), p = add(li, 'img'); p.src = art(MINE, i); p.alt = a; add(li, 'b', a); add(li, 'span', b)
+})
+
+// 手錶和手機
+const LINKS = [
+  ['身分證', 1, 'w-card', 'p-card', '手錶上的寶寶手冊，手機上變成一張完整的檔案：身高、體重、健康檢查，還有牠到底多稀有。'],
+  ['族譜', 1, 'family', 'p-tree', '手錶上選一隻小貓留下，手機的家族樹就多一代。點任何一隻，看牠是誰的孩子。'],
+  ['生小貓', 1, 'w-kits', 'p-kits', '小貓在手錶的籃子裡睡覺，手機先告訴你誰像媽媽、誰像爸爸。'],
+  ['明信片', 1, 'w-mail', 'p-mail', '你走路，牠就出門。走滿 3,000 步到公園、8,000 步到海邊、15,000 步到山頂，都會寄明信片回來，手機幫你全部收好。'],
+  ['朋友的貓', 0, 'w-pal', 'p-pals', '在手機輸入朋友給你的 20 個字，朋友的貓就會走進你的手錶。餵牠、摸牠，還能拍一張合照。'],
+  ['名字和設定', 0, 'w-set', 'p-set', '用手機打字幫牠取名字。震動、聲音、通知也在手機上開關，手錶馬上跟著變。']]
+const PICS = {}
+LINKS.forEach(([t], i) => { const b = add($('tabs'), 'button', t); b.type = 'button'; b.id = `tab${i}`; b.setAttribute('role', 'tab'); b.setAttribute('aria-controls', 'panel'); b.onclick = () => pick(i) })
+function pick(i) {
+  const [t, out, w, p, say] = LINKS[i]
+  $('onwatch').src = `img/${w}.webp`; $('onwatch').alt = `手錶上的${t}`; $('onphone').src = `img/${p}.webp`; $('onphone').alt = `手機上的${t}`
+  $('way').classList.toggle('back', !out); $('dir').textContent = out ? '手錶傳給手機' : '手機傳給手錶'; $('what').textContent = say
+  LINKS.forEach((_, k) => { const b = $(`tab${k}`); b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1 })
+}
+$('tabs').onkeydown = (e) => { const d = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[e.key]; if (!d) return; e.preventDefault(); const i = (LINKS.findIndex((_, k) => $(`tab${k}`).tabIndex === 0) + d + LINKS.length) % LINKS.length; pick(i); $(`tab${i}`).focus() }
+pick(0)
+addEventListener('load', () => LINKS.forEach(([, , w, p]) => { for (const f of [w, p]) (PICS[f] = new Image()).src = `img/${f}.webp` }))
+
+// 會翻的手錶。貓永遠往畫面的下面掉
+{
+  const FR = { sit: [0, 8, 2.5], walk: [8, 8, 12], walkl: [16, 8, 12], fall: [24, 4, 7], land: [28, 4, 7], purr: [32, 8, 2.5], hello: [40, 8, 5] }
+  const cv = $('cat'), c = cv.getContext('2d'), sheet = new Image(), D = 143, RAD = Math.PI / 180, OK = 34
+  let ang = 0, to = 0, phi = 0, x = 0, y = D, vx = 0, vy = 0, rot = 0, mode = 'sit', since = 0, falls = 0, used = false, drag = null, last = 0, wait = 1.6, hit = -9e9, love = -9, on = true
+  sheet.src = 'img/cat.webp'
+  const go = (m) => { if (mode !== m) { mode = m; since = 0 } }
+  const wrap = (a) => ((a + 180) % 360 + 360) % 360 - 180
+  const turn = (d) => { ang += d; if (mode !== 'fall') { phi = wrap(phi - d); if (Math.abs(phi) > OK) { go('fall'); vx = -Math.sin(phi * RAD) * 60; vy = 40 } } }
+  function step(dt) {
+    since += dt
+    if (Math.abs(to) > 0.2) { const d = to * Math.min(1, dt * 6); to -= d; turn(d) }
+    if (mode === 'fall') {
+      vy += 1500 * dt; x += vx * dt; y += vy * dt
+      const far = Math.hypot(x, y)
+      if (far > D) {
+        const [nx, ny] = [x / far, y / far], out = vx * nx + vy * ny
+        x = nx * D; y = ny * D
+        if (out > 0) { vx -= out * nx; vy -= out * ny }
+        vx *= 1 - 2.5 * dt; vy *= 1 - 2.5 * dt
+        phi = Math.atan2(x, y) / RAD
+        if (Math.abs(phi) < OK && since > 0.12) { go('land'); if (last - hit > 1300) falls += 1; hit = last; rot = wrap(rot); $('count').textContent = `四腳落地 ${falls} 次` }
+      }
+      rot += wrap(-rot) * Math.min(1, dt * 7)
+    } else {
+      if (mode === 'land' && since > 0.4) go('walk')
+      if (mode === 'walk') { const d = Math.min(Math.abs(phi), 38 * dt); phi -= Math.sign(phi) * d; if (Math.abs(phi) < 0.6) go(falls % 3 === 1 ? 'hello' : 'sit') }
+      if (mode === 'sit' && Math.abs(phi) > 8 && !drag) go('walk')
+      if (mode === 'sit' && since > 5) go('hello')
+      if ((mode === 'hello' && since > 2.4) || (mode === 'purr' && since > 2.4)) go('sit')
+      x = D * Math.sin(phi * RAD); y = D * Math.cos(phi * RAD)
+      rot += wrap(-phi - rot) * Math.min(1, dt * 14)
+    }
+    if (!used && !still && !drag) { wait -= dt; if (wait < 0) { wait = 4.4; to = 130 } }
+  }
+  function heart(px, py, s, a) { c.save(); c.translate(px, py); c.scale(s, s); c.globalAlpha = a; c.beginPath(); c.moveTo(0, 7); c.bezierCurveTo(-16, -4, -8, -16, 0, -7); c.bezierCurveTo(8, -16, 16, -4, 0, 7); c.fillStyle = '#e8486e'; c.fill(); c.lineWidth = 1.8; c.strokeStyle = '#fff'; c.stroke(); c.restore() }
+  function paint(now) {
+    $('case').style.transform = `rotate(${ang}deg)`
+    c.setTransform(2, 0, 0, 2, 0, 0); c.clearRect(0, 0, 480, 480)
+    if (sheet.complete && sheet.naturalWidth) {
+      const [from, many, hz] = FR[mode === 'walk' && phi > 0 ? 'walkl' : mode], i = from + (Math.floor(since * hz) % many)
+      c.save(); c.translate(240 + x, 240 + y); c.rotate(rot * RAD); c.drawImage(sheet, (i % 8) * 400, Math.floor(i / 8) * 400, 400, 400, -100, -100, 200, 200); c.restore()
+    }
+    const k = (now - love) / 1000
+    if (k < 1.6) for (let i = 0; i < 3; i++) { const q = k / 1.6 - i * 0.12; if (q > 0) heart(240 + x + (i - 1) * 34, 240 + y - 66 - 50 * q, 1 + 0.4 * q, Math.min(1, 3 - 3 * q)) }
+  }
+  function tick(now) { const dt = Math.min(0.04, (now - last) / 1000 || 0); last = now; if (on) { step(dt); paint(now) } requestAnimationFrame(tick) }
+  const box = $('watch'), at = (e) => { const r = box.getBoundingClientRect(); return [e.clientX - r.left - r.width / 2, e.clientY - r.top - r.height / 2, r.width / 2] }
+  box.onpointerdown = (e) => { const [u, v] = at(e); drag = { a: Math.atan2(v, u) / RAD, u, v, far: 0 }; used = true; to = 0; box.setPointerCapture(e.pointerId) }
+  box.onpointermove = (e) => { if (!drag) return; const [u, v] = at(e), a = Math.atan2(v, u) / RAD; drag.far = Math.max(drag.far, Math.hypot(u - drag.u, v - drag.v)); if (drag.far > 6) turn(wrap(a - drag.a)); drag.a = a }
+  const end = (e) => { if (!drag) return; const [u, v, r] = at(e), z = 240 / (r * 0.82); if (drag.far <= 6 && e.type === 'pointerup' && Math.hypot(u * z - x, v * z - y) < 80 && mode !== 'fall') { go('purr'); since = 0; love = performance.now(); $('count').textContent = '呼嚕呼嚕' } drag = null }
+  box.onpointerup = end; box.onpointercancel = end
+  $('flip').onclick = () => { used = true; to = (Math.random() < 0.5 ? -1 : 1) * (100 + 80 * Math.random()) }
+  new IntersectionObserver((l) => { on = l[0].isIntersecting }).observe(box)
+  requestAnimationFrame(tick)
+}
+</script>
+</body>
+</html>
